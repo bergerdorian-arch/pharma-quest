@@ -37,9 +37,15 @@ small{position:fixed;bottom:14px;left:0;right:0;color:#ffffffaa}
 <a href="https://claude.ai/artifact/F9xkTwhqZcjfZ5bcdV8kqt">▶ Ouvrir le jeu</a>
 <small>© 2026 Dorian Berger · Tous droits réservés · Usage personnel uniquement</small>
 <script>
-/* compteur de visites GoatCounter (pharmaquest.goatcounter.com), envoyé avant la redirection vers le jeu */
-try{const q=new URLSearchParams({p:location.pathname||'/',t:document.title,r:document.referrer||'',s:screen.width+','+screen.height+','+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});new Image().src='https://pharmaquest.goatcounter.com/count?'+q}catch(e){}
-setTimeout(()=>location.replace('https://claude.ai/artifact/F9xkTwhqZcjfZ5bcdV8kqt'),600)</script>
+/* compteur de visites GoatCounter (pharmaquest.goatcounter.com) : envoyé avant la redirection vers le jeu.
+   sendBeacon survit au changement de page ; on attend l'envoi (max 1,5 s) avant de rediriger. */
+(function(){const GAME='https://claude.ai/artifact/F9xkTwhqZcjfZ5bcdV8kqt';let gone=false;const go=()=>{if(gone)return;gone=true;location.replace(GAME)};
+ try{const q=new URLSearchParams({p:location.pathname||'/',t:document.title,r:document.referrer||'',s:screen.width+','+screen.height+','+(window.devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+  const url='https://pharmaquest.goatcounter.com/count?'+q;let sent=false;
+  try{sent=navigator.sendBeacon&&navigator.sendBeacon(url)}catch(e){}
+  if(sent){setTimeout(go,700)}else{const im=new Image();im.onload=im.onerror=()=>setTimeout(go,100);im.src=url;setTimeout(go,1500)}
+ }catch(e){setTimeout(go,600)}})();
+</script>
 <noscript><img src="https://pharmaquest.goatcounter.com/count?p=/noscript" alt=""></noscript>
 </body>
 </html>
